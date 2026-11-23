@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>com.alexchilton.playground-next-launch</string>
+	<!-- Every 10 minutes. watch_launch.py exits at once before 2026-11-30 22:00 UTC (23:00 CET),
+	     after 2026-12-04, and for good once state/launched.json exists. launchd does not start
+	     a second copy while one is running (the notebook run takes ~1 h); a tick lock guards it too. -->
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/alexchilton/PycharmProjects/kaggley/playground-next/.venv/bin/python</string>
+		<string>-u</string>
+		<string>/Users/alexchilton/PycharmProjects/kaggley/playground-next/watch_launch.py</string>
+	</array>
+	<key>StartInterval</key>
+	<integer>600</integer>
+	<key>RunAtLoad</key>
+	<false/>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/Users/alexchilton/Library/Python/3.12/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string>
+	</dict>
+	<key>WorkingDirectory</key>
+	<string>/Users/alexchilton/PycharmProjects/kaggley/playground-next</string>
+	<key>StandardOutPath</key>
+	<string>/Users/alexchilton/PycharmProjects/kaggley/playground-next/logs/launchd.out</string>
+	<key>StandardErrorPath</key>
+	<string>/Users/alexchilton/PycharmProjects/kaggley/playground-next/logs/launchd.err</string>
+	<key>ProcessType</key>
+	<string>Standard</string>
+</dict>
+</plist>
