@@ -16,3 +16,10 @@
 - Multi-smoothing TE (5, 20, 100) for shallow XGBoost depth 2/3 and CatBoost depth 6. NOT RUN.
 - Nested LR stack on standardized logits, outer seed 7: the same as our scratch/stack_lr.py.
 ## dennis6886 "Ensemble Lab" (0.8383+): goodpjw2008's six public OOF vectors + a two-view GraphSAGE member, LR meta-model. Uses other people's OOF files; idea only: a graph (kNN) model as a diversity member.
+
+## Pulled 2026-12-01 ~16:00Z (public 0.83859-0.83861; leader 0.83881; ours 0.83796)
+- jindata 'CatBoost Value-Token Stack' 0.83860: LR stack (C 0.01, nested CV, 3 split seeds) of 20 public OOF members from 5 notebooks + one own member: CatBoost with every value a categorical token and max_ctr_complexity=2 (pairs of values). Ours used max_ctr_complexity=1. Could we have derived it: yes, our cat_allcat was one parameter away. Their nulls: GA2M sparse GLM with all 351 pairs 0.8259 alone; residual LightGBM on the stack keeps 1-2 trees; stacker C flat.
+- malyshevdanil 'Risk-Conditional' 0.83861: same public pool + disagreement features (expert logit minus the 8-expert mean) with piecewise-linear risk bands in the stack. Small gain on top of the pool.
+- najiama 0.83859: loads private OOF files (rank-normalised); a pool input, no method shown.
+- megayak 'Per-Value TE + GLM-Boosted Shallow Trees' (own pipeline, nested CV 0.83697, LB 0.83844): keys = exact value, decimal digit, integer part, income 3-digit chunks / hundreds / thousands; VALUE COUNT of every key as a feature (lifted every tree in S6E11); 20 column pairs chosen by a G-test against the best additive model of the pair table, as joint TE keys; GLM on encoding logits (+ log counts); trees started from a CROSS-FITTED GLM logit; raw-view LightGBM; token MLP; z-logit stack. Could we have derived it: counts yes (S6E11 recipe), G-test pairs no.
+- Their nested CV 0.83697 -> LB 0.83844 (+0.0015) vs our v3 0.83683 OOF: the gap to the top is mostly the public OOF pool, not our own models.
