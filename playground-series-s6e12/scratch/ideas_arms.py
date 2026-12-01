@@ -10,6 +10,7 @@ Arms and what must be true to win (OOF > 0.836417):
   flags     : + structural rule flags and gaps (monya1): total_working_years == age - 20 cap, years_since_promotion == / > years_at_company - wins if the trees miss exact-equality structure.
   glm       : NOT a tree arm: the sparse staircase GLM as its own stack member (monya1, ~0.8352): one-hot of exact values / 256-quantile bins,
               integer and first-decimal tokens of every float, income lead-3 chunk, rule flags; L2 logistic regression. Wins if it lifts the LR stack (different family).
+  counts    : + log value count of every numeric column over train+test (megayak; lifted every tree in S6E11) - wins if rare values need less trust.
   glm2      : glm + pairwise crosses of the six 1-10 scores' integer parts - wins if score interactions carry signal the additive GLM misses."""
 import os, sys, time, numpy as np, pandas as pd, lightgbm as lgb, scipy.sparse as sp
 from sklearn.model_selection import StratifiedKFold
@@ -61,6 +62,11 @@ def extra(arm):
             D["twy_cap_gap"] = cap; D["twy_on_cap"] = (cap.abs() < 0.05).astype(int)
             D["promo_gap"] = D.years_at_company - D.years_since_promotion
             D["ysp_eq_yac"] = (D.promo_gap.abs() < 0.05).astype(int); D["ysp_gt_yac"] = (D.promo_gap < -1e-6).astype(int)
+    if arm == "counts":   # megayak / S6E11: how many train+test rows share each exact value (the generator's own frequency)
+        both = pd.concat([A, B])
+        for c in NUMS:
+            vc = both[c].value_counts()
+            for D in (A, B): D["cnt_" + c] = np.log1p(D[c].map(vc).astype(float))
     if arm == "inc_chunk":
         for D in (A, B):
             v = D.monthly_income.astype(int).values; D["inc_lead3"] = np.where(v >= 10000, v // 100 + 100000, v // 10)

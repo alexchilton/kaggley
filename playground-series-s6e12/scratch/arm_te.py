@@ -46,9 +46,9 @@ for arm in arms:
                 return X
             Xa, Xb, Xt = prep(tr[F].iloc[a]), prep(tr[F].iloc[b]), prep(te[F])
             cf = CATS + ["c_" + c for c in NUMS]
-            CB = {"cat_allcat": (4, 0), "cat_allcat_s1": (4, 1), "cat_allcat_d6": (6, 0)}[arm]   # (depth, seed): seed 1 = a second draw, depth 6 = a different shape
+            CB = {"cat_allcat": (4, 0), "cat_allcat_s1": (4, 1), "cat_allcat_d6": (6, 0), "cat_ctr2": (6, 0)}[arm]   # cat_ctr2: jindata's value-token CatBoost, pairs of values on   # (depth, seed): seed 1 = a second draw, depth 6 = a different shape
             m = CatBoostClassifier(iterations=6000, learning_rate=0.06, depth=CB[0], l2_leaf_reg=3, eval_metric="AUC", od_type="Iter", od_wait=300,
-                                   random_seed=CB[1], verbose=0, thread_count=-1, max_ctr_complexity=1)
+                                   random_seed=CB[1], verbose=0, thread_count=-1, max_ctr_complexity=2 if arm == "cat_ctr2" else 1)
             m.fit(Xa, y[a], cat_features=cf, eval_set=(Xb, y[b]), use_best_model=True); it = m.get_best_iteration()
         oof[b] = m.predict_proba(Xb)[:, 1]; pred += m.predict_proba(Xt)[:, 1] / 5
         print(f"{arm} fold {k}: auc {roc_auc_score(y[b], oof[b]):.6f} iters {it} {time.time()-T0:.0f}s", flush=True)
