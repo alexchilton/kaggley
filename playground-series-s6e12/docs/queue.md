@@ -21,3 +21,7 @@
 - STACK (scratch/stack_lr.py, logs/stack_lr.log, all 10 members): rank 50/50 lgb_te_l3+cat_allcat 0.836671; equal ranks 0.836703; hill-climb 0.836804 (in-sample); LR on logits CV 0.836759 (out-of-sample, C 0.01 and 1.0 alike). CatBoost takes the largest weight (0.36-0.38), the LightGBM variants share the rest.
 - Crux: the members are nine LightGBM variants and one CatBoost; diversity, not single-model tweaks, moves the stack. RUNNING: cat_allcat_s1 (seed 1) and cat_allcat_d6 (depth 6), scratch/arm_te.py, logs/arm_cat2.log, ~100 min each.
 - NEXT for v3: LR stack on logits over all members + the CatBoost draws; then a different family (RealMLP or a per-value one-hot logistic GAM) if CatBoost draws add little.
+- 2026-12-01 ~08:20Z: NULL cat_allcat_s1 0.836244, cat_allcat_d6 0.836098; LR stack 0.836759 -> 0.836761 (more CatBoost draws only split its weight). logs/arm_cat2.log, logs/stack_lr2.log.
+- WIN (stack) glm = sparse staircase GLM as its own member (monya1 idea; scratch/ideas_arms.py glm, 16 s per fold): alone 0.835216; LR stack on logits 0.836761 -> 0.836849 (+0.00009), largest weight 0.235. NOISE flags (rule caps as tree features) 0.836467 (+0.00005). logs/arms_glm_flags.log, logs/stack_lr3.log.
+- Stack over v2 (50/50 rank 0.836671): +0.00018. Lesson: a different family moves the stack; LightGBM/CatBoost variants do not.
+- NEXT: v3 notebook = v2 members + GLM member + LR stack on logits (CPU), after the v2 LB is in. Then more families: token ResMLP on MPS (monya1), GLM with pairwise score tokens, kNN/graph member (dennis6886).
