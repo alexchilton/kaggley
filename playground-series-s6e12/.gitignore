@@ -5,3 +5,4 @@ scratch/
 catboost_info/
 *.npy
 *.zip
+public/
