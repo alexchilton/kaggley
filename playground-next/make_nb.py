@@ -762,7 +762,7 @@ This is a day-1 notebook: everything you need before tuning anything.
 3. **Three models**: LightGBM, XGBoost, CatBoost, {cfg.get('n_folds', 5)}-fold CV{strat}, out-of-fold predictions saved.
 4. **A blend** chosen on the out-of-fold predictions, written in the sample_submission format.
 """),
-        code(SETUP.replace("__CFG__", repr(json.dumps(cfg)))),
+        code(SETUP.replace("__CFG__", repr(json.dumps(public_cfg(cfg))))),
         code(ENCODE),
         md(f"""## 0. The problem and the data
 
@@ -809,6 +809,16 @@ These were read from the files: the target is the column train.csv has and test.
         code(SUBMIT),
         md(NEXT_MD),
     ]
+    return c
+
+
+def public_cfg(cfg):
+    """The config as the published notebook carries it: no local paths (the notebook finds its data itself)."""
+    c = dict(cfg)
+    for k in ("train", "test", "sample"):
+        if c.get(k):
+            c[k] = Path(c[k]).name
+    c["local_data"] = "data"
     return c
 
 
