@@ -14,3 +14,10 @@
 - Original as features (per-value target mean from the original, for each column).
 - Numeric columns that look categorical (EDA 2.6) as categories in CatBoost.
 - Tuned CatBoost / more seeds; public notebooks as they appear.
+
+## 2026-12-01 idea arms (scratch/ideas_arms.py, logs/ideas_arms.log; same 5 folds, base 3-leaf TE LightGBM OOF 0.836417)
+- NULL orig_lr 0.836370 (-0.00005); NULL fe_well 0.836409 (-0.00001); NOISE inc_chunk 0.836477 (+0.00006); NULL leaves2 0.835890 (-0.00053); NOISE leaves4 0.836441 (+0.00002); NULL gam_init 0.835941 (-0.00048).
+- Seed spread: seed1 0.836504, seed2 0.836527 (base seed 0.836417): about +-0.0001, so single-arm gains under ~0.0001 are noise.
+- STACK (scratch/stack_lr.py, logs/stack_lr.log, all 10 members): rank 50/50 lgb_te_l3+cat_allcat 0.836671; equal ranks 0.836703; hill-climb 0.836804 (in-sample); LR on logits CV 0.836759 (out-of-sample, C 0.01 and 1.0 alike). CatBoost takes the largest weight (0.36-0.38), the LightGBM variants share the rest.
+- Crux: the members are nine LightGBM variants and one CatBoost; diversity, not single-model tweaks, moves the stack. RUNNING: cat_allcat_s1 (seed 1) and cat_allcat_d6 (depth 6), scratch/arm_te.py, logs/arm_cat2.log, ~100 min each.
+- NEXT for v3: LR stack on logits over all members + the CatBoost draws; then a different family (RealMLP or a per-value one-hot logistic GAM) if CatBoost draws add little.
