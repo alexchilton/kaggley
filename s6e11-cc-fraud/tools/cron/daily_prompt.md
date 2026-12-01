@@ -68,3 +68,9 @@ Fill every section of the report before ending the run; a placeholder left in th
 - `kaggle kernels output`: always `--page-size 200` and a `--file-pattern`.
 - Every number in the report carries the command or log path it came from. Label anything not measured HYPOTHESIS.
 - No paid APIs.
+
+
+## One version in the queue at a time (Alex, 2026-11-23)
+
+Before every push, run `kaggle kernels status alexchilton/<slug>`. If it is QUEUED or RUNNING, do not push: the CLI cannot cancel a version, so a second push runs both and spends the GPU twice (2026-11-23: versions 41 and 42, 40 s apart, both queued; Alex had to cancel them by hand).
+If a push warns that a source is invalid, the version it created still runs: write that at the top of the report for Alex to cancel, and push the fix only after that version has stopped.

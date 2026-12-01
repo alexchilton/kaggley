@@ -4,7 +4,7 @@
 # worth adding, build, push and submit a new notebook version the same day.
 # Stops for good once the notebook has silver: counted.json (Expert votes, read by Alex) says tier silver or counted >= 20.
 END=2026-11-30           # competition closes 2026-11-30
-SLUG=credit-card-fraud-lb-0-9524-shallow-tree-stack
+SLUG_TAIL=shallow-tree-stack   # the stable end of the notebook slug
 COUNTED=/Users/alexchilton/PycharmProjects/kaggle-board/counted.json
 REPO=/Users/alexchilton/PycharmProjects/playground-s6e11
 MAX_SECONDS=10800        # 3 hours per run, hard stop (an update run waits for the Kaggle commit)
@@ -17,7 +17,8 @@ if [[ "$TODAY" > "$END" ]]; then
     echo "[$(date +%T)] after $END, not running" >> logs/cron/skipped.log
     exit 0
 fi
-if python3 -c "import json,sys; d=json.load(open('$COUNTED')).get('$SLUG',{}); sys.exit(0 if d.get('tier')=='silver' or d.get('counted',0)>=20 else 1)" 2>/dev/null; then
+# match any counted.json key of this notebook: a retitle changes the slug (0-9524 -> 0-9530 -> 0-9550), the key may lag
+if python3 -c "import json,sys; c=json.load(open('$COUNTED')); ds=[v for k,v in c.items() if k.endswith('$SLUG_TAIL')]; sys.exit(0 if any(d.get('tier')=='silver' or d.get('counted',0)>=20 for d in ds) else 1)" 2>/dev/null; then
     echo "[$(date +%T)] silver reached per $COUNTED, not running" >> logs/cron/skipped.log
     exit 0
 fi

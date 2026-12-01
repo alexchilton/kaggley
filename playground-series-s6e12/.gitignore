@@ -6,3 +6,4 @@ catboost_info/
 *.npy
 *.zip
 public/
+pages.csv
