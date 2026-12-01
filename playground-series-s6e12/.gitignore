@@ -1,0 +1,7 @@
+data/
+out/
+logs/
+scratch/
+catboost_info/
+*.npy
+*.zip

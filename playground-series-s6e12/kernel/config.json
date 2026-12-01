@@ -1,0 +1,59 @@
+{
+  "train": "/Users/alexchilton/PycharmProjects/kaggley/playground-series-s6e12/data/train.csv",
+  "test": "/Users/alexchilton/PycharmProjects/kaggley/playground-series-s6e12/data/test.csv",
+  "sample": "/Users/alexchilton/PycharmProjects/kaggley/playground-series-s6e12/data/sample_submission.csv",
+  "id_col": "id",
+  "target": "attrition",
+  "task": "binary",
+  "sub_format": "prob",
+  "topk": null,
+  "class_cols": [],
+  "pos_label": "Yes",
+  "n_classes": 2,
+  "notes": [
+    "positive class taken as 'Yes' of ['No', 'Yes']"
+  ],
+  "slug": "playground-series-s6e12",
+  "metric_source": "evaluation page: \"...Submissions are evaluated on [area under the ROC curve](http://en.wikipedia.org/wiki/Receiver_operating_char...\"",
+  "metric": "auc",
+  "goal": "Predicting employee attrition.",
+  "data_description": "The dataset for this competition (both train and test) was inspired by the [Employee Attrition & HR Analytics 2026 Dataset](https://www.kaggle.com/datasets/uditjain13/employee-attrition-and-hr-analytics-2026). Feature distributions are close to, but not exactly the same, as the original. \n\n## Files\n\n*   **train.csv** - the training set, with `attrition` as target\n*   **test.csv** - the test set, used to predict the probability for `attrition`. The goal is not to predict Yes/No, but continuous values [0-1].\n*   **sample_submission.csv** - a sample submission file in the correct format\n\n\n\n",
+  "evaluation_text": "Submissions are evaluated on [area under the ROC curve](http://en.wikipedia.org/wiki/Receiver_operating_characteristic) between the predicted probability and the observed target.\n\n\n## Submission File\nFor each id in the test set, you must predict a probability for the `attrition` variable. The file should contain a header and have the following format:\n\n    id,attrition\n    699689,0.4\n    699690,0.2\n    699691,0.5\n    etc.",
+  "original": {
+    "sentence": "The dataset for this competition (both train and test) was inspired by the Employee Attrition & HR Analytics 2026 Dataset.",
+    "candidates": [
+      {
+        "name": "Employee Attrition & HR Analytics 2026 Dataset",
+        "url": "https://www.kaggle.com/datasets/uditjain13/employee-attrition-and-hr-analytics-2026",
+        "source": "data page link"
+      },
+      {
+        "name": "IBM HR Analytics Employee Attrition & Performance",
+        "url": "https://www.kaggle.com/datasets/pavansubhasht/ibm-hr-analytics-attrition-dataset",
+        "source": "kaggle datasets list -s 'employee attrition'"
+      },
+      {
+        "name": "HR Analytics Case Study",
+        "url": "https://www.kaggle.com/datasets/vjchoudhary7/hr-analytics-case-study",
+        "source": "kaggle datasets list -s 'employee attrition'"
+      },
+      {
+        "name": "HR Analytics",
+        "url": "https://www.kaggle.com/datasets/rishikeshkonapure/hr-analytics-prediction",
+        "source": "kaggle datasets list -s 'employee attrition'"
+      },
+      {
+        "name": "Employee Attrition",
+        "url": "https://www.kaggle.com/datasets/HRAnalyticRepository/employee-attrition-data",
+        "source": "kaggle datasets list -s 'employee attrition'"
+      },
+      {
+        "name": "Employee Analysis | Attrition Report",
+        "url": "https://www.kaggle.com/datasets/whenamancodes/hr-employee-attrition",
+        "source": "kaggle datasets list -s 'employee attrition'"
+      }
+    ]
+  },
+  "local_data": "/Users/alexchilton/PycharmProjects/kaggley/playground-series-s6e12/data",
+  "n_folds": 5
+}
