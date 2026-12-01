@@ -31,3 +31,4 @@
 - BOARD 2026-12-01 09:2xZ: v2 (sub 59199117, from the notebook, version 2) LB 0.83796, OOF 0.836678 (offset +0.0013; v1 +0.0012; the other playground agent's 'agent2 te' OOF 0.836374 -> 0.83791, +0.0015). New best (v1 0.83727). Top 0.83843.
 - v3 candidates, LR stack on logits over the notebook's own members (outer seed 7): v2 members 0.836685; + glm 0.836750 (+0.00007, noise); + glm + nn 0.836766; + glm + fe_well + inc_chunk 0.836780; all 15 arms 0.836902 (+0.00022 vs v2; ESTIMATE LB ~0.8382). The gain needs many members, not one.
 - Slots: 0 left on 2026-12-01 (the old playground agent made 3 of 5). v3 waits for the 2026-12-02 slots.
+- v3 local run 2026-12-01 (scratch/v3test, logs/v3_run.log, 71.7 min, EXIT 0): stack OOF 0.836827 (offline 0.836842). Pushed to Kaggle as version 3 ~10:40Z; waiter (logs/v3_submit.log) submits from the notebook after 2026-12-02 00:05Z (no slots left on 12-01). Retitle with its LB after it scores.
