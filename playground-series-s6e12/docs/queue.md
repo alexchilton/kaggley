@@ -25,3 +25,4 @@
 - WIN (stack) glm = sparse staircase GLM as its own member (monya1 idea; scratch/ideas_arms.py glm, 16 s per fold): alone 0.835216; LR stack on logits 0.836761 -> 0.836849 (+0.00009), largest weight 0.235. NOISE flags (rule caps as tree features) 0.836467 (+0.00005). logs/arms_glm_flags.log, logs/stack_lr3.log.
 - Stack over v2 (50/50 rank 0.836671): +0.00018. Lesson: a different family moves the stack; LightGBM/CatBoost variants do not.
 - NEXT: v3 notebook = v2 members + GLM member + LR stack on logits (CPU), after the v2 LB is in. Then more families: token ResMLP on MPS (monya1), GLM with pairwise score tokens, kNN/graph member (dennis6886).
+- NULL glm2 (glm + 15 pairwise crosses of the six scores' integer parts) alone 0.835113 vs glm 0.835216; LR stack 0.836849 -> 0.836870 (+0.00002, noise). logs/arm_glm2.log, logs/stack_lr4.log.

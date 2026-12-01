@@ -9,7 +9,8 @@ Arms and what must be true to win (OOF > 0.836417):
   seed1, seed2 : base with other bagging seeds (for the stack).
   flags     : + structural rule flags and gaps (monya1): total_working_years == age - 20 cap, years_since_promotion == / > years_at_company - wins if the trees miss exact-equality structure.
   glm       : NOT a tree arm: the sparse staircase GLM as its own stack member (monya1, ~0.8352): one-hot of exact values / 256-quantile bins,
-              integer and first-decimal tokens of every float, income lead-3 chunk, rule flags; L2 logistic regression. Wins if it lifts the LR stack (different family)."""
+              integer and first-decimal tokens of every float, income lead-3 chunk, rule flags; L2 logistic regression. Wins if it lifts the LR stack (different family).
+  glm2      : glm + pairwise crosses of the six 1-10 scores' integer parts - wins if score interactions carry signal the additive GLM misses."""
 import os, sys, time, numpy as np, pandas as pd, lightgbm as lgb, scipy.sparse as sp
 from sklearn.model_selection import StratifiedKFold
 from sklearn.metrics import roc_auc_score
@@ -76,7 +77,8 @@ def gam_codes():
         cols.append(k)
     K = np.stack(cols, 1); M = OneHotEncoder(handle_unknown="ignore").fit_transform(K).tocsr()
     return M[:len(tr)], M[len(tr):]
-def glm_member():
+SCORES6 = ["burnout_score", "engagement_score", "manager_support_score", "work_life_balance_score", "perceived_ai_job_risk", "last_review_score"]
+def glm_member(name="glm", pairs=False, C=0.05):
     allv = pd.concat([tr[NUMS + CATS], te[NUMS + CATS]], ignore_index=True); cols = []
     Mtr, Mte = gam_codes(); M0 = sp.vstack([Mtr, Mte])
     for c in NUMS:
@@ -86,18 +88,24 @@ def glm_member():
     inc = allv.monthly_income.astype(int).values; cols.append(np.where(inc >= 10000, inc // 100 + 100000, inc // 10))
     cap = allv.total_working_years - (allv.age - 20); gap = allv.years_at_company - allv.years_since_promotion
     cols += [(cap.abs() < 0.05).astype(int).values, (gap.abs() < 0.05).astype(int).values, (gap < -1e-6).astype(int).values]
+    if pairs:   # glm2: every pair of the six 1-10 scores, crossed on their integer parts (15 pairs x ~100 cells)
+        ip = {c: np.floor(allv[c].values.astype(float) + 1e-9).astype(int) for c in SCORES6}
+        for i, c in enumerate(SCORES6):
+            for d in SCORES6[i + 1:]: cols.append(ip[c] * 100 + ip[d])
     K = np.stack(cols, 1); M = sp.hstack([M0, OneHotEncoder(handle_unknown="ignore").fit_transform(K)]).tocsr()
     Mtr, Mte = M[:len(tr)], M[len(tr):]; print("glm design", M.shape, flush=True)
     oof, pred = np.zeros(len(tr)), np.zeros(len(te))
     for k, (a, b) in enumerate(FOLDS):
-        g = LogisticRegression(C=0.05, max_iter=3000).fit(Mtr[a], y[a])
+        g = LogisticRegression(C=C, max_iter=3000).fit(Mtr[a], y[a])
         oof[b] = g.decision_function(Mtr[b]); pred += g.decision_function(Mte) / 5
-        print(f"glm fold {k}: auc {roc_auc_score(y[b], oof[b]):.6f} {time.time()-T0:.0f}s", flush=True)
-    np.save("out/arms/glm_oof.npy", 1 / (1 + np.exp(-oof))); np.save("out/arms/glm_test.npy", 1 / (1 + np.exp(-pred)))
-    print(f"OOF glm: {roc_auc_score(y, oof):.6f}", flush=True)
+        print(f"{name} fold {k}: auc {roc_auc_score(y[b], oof[b]):.6f} {time.time()-T0:.0f}s", flush=True)
+    np.save(f"out/arms/{name}_oof.npy", 1 / (1 + np.exp(-oof))); np.save(f"out/arms/{name}_test.npy", 1 / (1 + np.exp(-pred)))
+    print(f"OOF {name}: {roc_auc_score(y, oof):.6f}", flush=True)
 for arm in sys.argv[1:]:
     if arm == "glm":
         glm_member(); continue
+    if arm == "glm2":
+        glm_member("glm2", pairs=True); continue
     A, B, te_cols = extra(arm); params = dict(P)
     if arm == "leaves2": params["num_leaves"] = 2
     if arm == "leaves4": params.update(num_leaves=4, learning_rate=0.05)
