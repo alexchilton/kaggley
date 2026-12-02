@@ -21,9 +21,9 @@ SECTION5 = """## 5. What worked, what did not, what next
 |---|---|---|---|
 | v1 | LightGBM + XGBoost + CatBoost, default settings, grid blend | 0.836025 | 0.83727 |
 | v2 | + per-value target encoding with 3-leaf LightGBM, + CatBoost with every column categorical, hill-climb rank blend | 0.836678 | 0.83796 |
-| v3 | + eight members (seeds, leaves, three feature sets, a token GLM), logistic-regression stack on logits | see section 4 (0.836842 offline) | pending |
+| v3 | + eight members (seeds, leaves, three feature sets, a token GLM), logistic-regression stack on logits | 0.836827 | 0.83812 |
 
-The public score has run 0.0012-0.0013 above the OOF score in both versions so far.
+The public score has run 0.0012-0.0013 above the OOF score in all three versions.
 
 **Worked:** the two v2 members, then (v3) many members in a logistic-regression stack, above all the GLM.
 3-leaf LightGBM on per-value target encodings scores 0.836441 alone, CatBoost with every column categorical 0.836298; the old best single model was 0.835743.
