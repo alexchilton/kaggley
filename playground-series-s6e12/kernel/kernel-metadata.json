@@ -14,8 +14,17 @@
     "eda",
     "ensembling"
   ],
-  "dataset_sources": [],
-  "kernel_sources": [],
+  "dataset_sources": [
+    "najiama/s6e12-oof-and-test-predictions",
+    "jinusun/s6e12-catboost-value-token-oof"
+  ],
+  "kernel_sources": [
+    "yekenot/ps-s6-e12-realmlp-pytabkit",
+    "monya1/s6e12-sparse-staircase-glm-shallow-gpu-stack",
+    "georgymamarin/s6e12-lb-0-83788-3-pairs-per-value-means",
+    "asteriospanoras/s6e12-starter-eda-baselines-oof-bank",
+    "chovyxu/two-view-graphsage-for-employee-attrition"
+  ],
   "competition_sources": [
     "playground-series-s6e12"
   ],

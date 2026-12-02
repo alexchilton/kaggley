@@ -22,8 +22,9 @@ SECTION5 = """## 5. What worked, what did not, what next
 | v1 | LightGBM + XGBoost + CatBoost, default settings, grid blend | 0.836025 | 0.83727 |
 | v2 | + per-value target encoding with 3-leaf LightGBM, + CatBoost with every column categorical, hill-climb rank blend | 0.836678 | 0.83796 |
 | v3 | + eight members (seeds, leaves, three feature sets, a token GLM), logistic-regression stack on logits | 0.836827 | 0.83812 |
+| v5 | section 6: logistic-regression stack of 18 credited public OOF members + our v3 stack (v4 was a retitle only) | see section 6 (offline 0.837371) | pending |
 
-The public score has run 0.0012-0.0013 above the OOF score in all three versions.
+The public score has run 0.0012-0.0013 above the OOF score in v1-v3.
 
 **Worked:** the two v2 members, then (v3) many members in a logistic-regression stack, above all the GLM.
 3-leaf LightGBM on per-value target encodings scores 0.836441 alone, CatBoost with every column categorical 0.836298; the old best single model was 0.835743.
@@ -51,6 +52,7 @@ Their 50/50 rank blend is the whole v2 gain; the three v1 models get zero weight
 | Token-embedding neural network (3 seeds; monya1's idea, our build) | 0.835680 | 0.836870 | 0.836902 |
 
 **Next:** the stack has flattened near 0.8369 OOF with trees, a GLM and a neural network; the next gain has to come from information the members do not yet use, not from more members of these families.
+Measured since: our own RealMLP (0.834495) and TabM (0.835844) did not lift the stack either; the public OOF pool did (section 6).
 
 Every number above was computed in this notebook or on the same folds, unless credited.
 If it helps you, an upvote is appreciated.
