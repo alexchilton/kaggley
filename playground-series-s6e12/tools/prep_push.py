@@ -22,7 +22,7 @@ SECTION5 = """## 5. What worked, what did not, what next
 | v1 | LightGBM + XGBoost + CatBoost, default settings, grid blend | 0.836025 | 0.83727 |
 | v2 | + per-value target encoding with 3-leaf LightGBM, + CatBoost with every column categorical, hill-climb rank blend | 0.836678 | 0.83796 |
 | v3 | + eight members (seeds, leaves, three feature sets, a token GLM), logistic-regression stack on logits | 0.836827 | 0.83812 |
-| v5 | section 6: logistic-regression stack of 18 credited public OOF members + our v3 stack (v4 was a retitle only) | see section 6 (offline 0.837371) | pending |
+| v6 | section 6: logistic-regression stack of 18 credited public OOF members + our v3 stack (v4 was a retitle only; v5 ran with one source missing) | 0.837362 (outer CV) | 0.83864 |
 
 The public score has run 0.0012-0.0013 above the OOF score in v1-v3.
 

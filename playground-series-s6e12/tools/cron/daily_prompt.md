@@ -9,7 +9,7 @@ The day-1 notebook was built by `playground-next/watch_launch.py`; `README.md` h
 
 1. **Stay level with the best public notebook** of `playground-series-s6e12`: our public notebook's leaderboard score should never trail the best public notebook's score for long.
 2. **Adapt and improve ideas, do not just copy them**: every public idea we take is measured on our own folds, explained, credited, and where possible improved (a variant, a fix, a combination). Write each new mechanism in one line in `docs/ideas.md` with "could we have derived it, and from what".
-3. **Notebook medals: first bronze, then silver** on our public notebook `alexchilton/s6e12-attrition-gbdt-glm-stack-lb-0-83812` (folder `kernel/`, built by `tools/make_nb.py`).
+3. **Notebook medals: first bronze, then silver** on our public notebook `alexchilton/s6e12-attrition-public-oof-stack-lb-0-83864` (folder `kernel/`, built by `tools/make_nb.py`).
 
 Notebook medals count only upvotes from Kaggle Experts and above (bronze 5, silver 20 such votes).
 The total vote count overstates progress, so never judge progress or decide to stop from it.
@@ -53,11 +53,11 @@ Fill every section of the report before ending the run; a placeholder left in th
 3. Build: `../playground-next/.venv/bin/python tools/make_nb.py data --slug playground-series-s6e12 --out kernel --pages pages.csv` (the evaluation page saved on launch night).
    A local run (`../playground-next/.venv/bin/python tools/run_nb.py kernel/s6e12-employee-attrition-eda-gbdt-blend.ipynb data out`) is allowed when it takes under 90 minutes; run it in the background with a log under `logs/`.
 4. Push CPU only: `kaggle kernels push -p kernel`. A GPU version needs Alex: write the proposal and the GPU minutes in the report and do not push it.
-   Before every push run `kaggle kernels status alexchilton/s6e12-attrition-gbdt-glm-stack-lb-0-83812`: if it is QUEUED or RUNNING, do not push (the CLI cannot cancel a version).
+   Before every push run `kaggle kernels status alexchilton/s6e12-attrition-public-oof-stack-lb-0-83864`: if it is QUEUED or RUNNING, do not push (the CLI cannot cancel a version).
    At most 3 Kaggle kernels running at once on the account: count with `kaggle kernels list --mine --sort-by dateRun --page-size 10` first.
 5. Wait in the FOREGROUND (`kaggle kernels status` every 5 minutes; never a background job: ending your turn kills it). If it errors, read the log with `kaggle kernels output ... --page-size 200 --file-pattern '.*\.log$'`, write the traceback in the report, and stop. One fix attempt at most.
 6. When COMPLETE, submit from the public notebook:
-   `kaggle competitions submit -c playground-series-s6e12 -k alexchilton/s6e12-attrition-gbdt-glm-stack-lb-0-83812 -v <N> -f submission.csv -m "<what changed, CV>"`.
+   `kaggle competitions submit -c playground-series-s6e12 -k alexchilton/s6e12-attrition-public-oof-stack-lb-0-83864 -v <N> -f submission.csv -m "<what changed, CV>"`.
    Count today's submissions first; use at most 4 of the 5 daily slots, one stays free for Alex.
 7. Commit in the kaggley repo with named paths only (`git add playground-series-s6e12/tools/make_nb.py playground-series-s6e12/kernel/...`, never `-a`), with a message saying what changed and the CV numbers. No mention of Claude, no Co-Authored-By line.
 
