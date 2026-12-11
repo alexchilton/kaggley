@@ -32,7 +32,7 @@ A file in the wrong row order would read about 0.5 and is rejected.
 
 | Author | Source | Members | Mechanism |
 |---|---|---|---|
-| najiama | [S6E12 OOF & Test Predictions](https://www.kaggle.com/datasets/najiama/s6e12-oof-and-test-predictions) (dataset) | 3 blends | nested blends of megayak's per-value TE + GLM-boosted shallow trees, his single LightGBM and yekenot's RealMLP; the files are rank-normalised, so we use the normal quantile of the rank |
+| najiama | [S6E12 OOF & Test Predictions](https://www.kaggle.com/datasets/najiama/s6e12-oof-and-test-predictions) (dataset) | 4 blends (04 added in v8) | nested blends of megayak's per-value TE + GLM-boosted shallow trees, his single LightGBM and yekenot's RealMLP; the files are rank-normalised, so we use the normal quantile of the rank |
 | yekenot | [PS/S6/E12: RealMLP · PyTabKit](https://www.kaggle.com/code/yekenot/ps-s6-e12-realmlp-pytabkit) | 1 | RealMLP on rich inputs: every numeric column also as a category, monthly income in 400 quantile bins, inner-fold target encoding of 35 columns |
 | monya1 | [Sparse Staircase GLM + Shallow GPU Stack](https://www.kaggle.com/code/monya1/s6e12-sparse-staircase-glm-shallow-gpu-stack) | 8 | an L2 logistic regression on one-hot value tokens (the staircase GLM); shallow XGBoost / LightGBM boosted from the GLM margin; XGBoost and CatBoost on target encodings; a token-embedding residual MLP |
 | jinusun | [S6E12 CatBoost value-token OOF](https://www.kaggle.com/datasets/jinusun/s6e12-catboost-value-token-oof) (dataset) | 1 | CatBoost depth 6 that reads every numeric value as a categorical token, plus integer tokens and the leading 3-digit income chunk (max_ctr_complexity 2) |
@@ -73,7 +73,7 @@ def load_cx():
     t = pd.Series(z['probabilities'].mean(0), index=z['ids']).reindex(test[ID]).values
     return as_logit(by_id(pub_file(CX, 'v2_graphsage_oof.csv.gz'), 'graph_blend', train[ID])), as_logit(t)
 LOADERS = {f'najiama_blend_{b}': (lambda b=b: (rank_z(by_id(pub_file(NJ, f'oof_blend_{b}.csv'), 'OOF_Pred', train[ID])),
-                                               rank_z(by_id(pub_file(NJ, f'test_blend_{b}.csv'), TARGET, test[ID])))) for b in ('01', '02', '03')}
+                                               rank_z(by_id(pub_file(NJ, f'test_blend_{b}.csv'), TARGET, test[ID])))) for b in ('01', '02', '03', '04')}
 LOADERS['yekenot_realmlp'] = lambda: (as_logit(by_id(pub_file(YK, 'oof_preds.csv'), TARGET, train[ID])),
                                       as_logit(by_id(pub_file(YK, 'submission.csv'), TARGET, test[ID])))
 for n in MONYA:
