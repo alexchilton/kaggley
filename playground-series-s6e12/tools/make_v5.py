@@ -7,6 +7,7 @@ our 25 arms on top read 0.837363; the CSV probe of that stack scored public LB 0
 The sources are mounted through kernel/kernel-metadata.json (dataset_sources, kernel_sources).
 v10 (2026-12-12): + 91 members from 8 newer public banks, the set of scratch/stack_pub_v9.py 'v8 + all new' (CV 0.837568 with
 our 25 arms; its CSV probe read public LB 0.83877). georgymamarin and asteriospanoras renamed their kernels; same output files.
+v11 (S6-10): v10 mounted 107 of 111; the 4 members of the two renamed kernels were not found by slug. pub_file now falls back to the owner's name.
 Then run tools/prep_push.py (section 5, no local paths, no outputs).
 """
 import json
@@ -66,9 +67,16 @@ from scipy.stats import norm
 from scipy.special import logit as _logit
 PUB = Path('/kaggle/input') if KAGGLE else Path(os.environ.get('PG_PUB', 'pub'))
 _files = [p for p in PUB.rglob('*') if p.is_file()]
-def pub_file(slug, name):
-    # the input mount path differs between Kaggle images: take the shallowest file of that name under a path naming the source
+def pub_file(slug, name, owner=None):
+    # the input mount path differs between Kaggle images: take the shallowest file of that name under a path naming the source.
+    # A renamed kernel mounts under a folder that is not its current slug: then match the owner's name in the path,
+    # then a file name that only one source has.
     hits = sorted((p for p in _files if p.name == name and slug in str(p)), key=lambda p: len(p.parts))
+    if not hits and owner: hits = sorted((p for p in _files if p.name == name and owner in p.parts), key=lambda p: len(p.parts))
+    if not hits and owner: hits = sorted((p for p in _files if p.name == name and owner in str(p)), key=lambda p: len(p.parts))
+    if not hits:
+        hits = [p for p in _files if p.name == name]
+        if len({p.parent for p in hits}) != 1: hits = []
     if not hits: raise FileNotFoundError(f'{name} of {slug}')
     return hits[0]
 def as_logit(p):
@@ -94,9 +102,12 @@ LOADERS['yekenot_realmlp'] = lambda: (as_logit(by_id(pub_file(YK, 'oof_preds.csv
 for n in MONYA:
     LOADERS[f'monya1_{n}'] = lambda n=n: (as_logit(np.load(pub_file(MO, f'{n}_oof.npy'))), as_logit(np.load(pub_file(MO, f'{n}_test.npy'))))
 LOADERS['jinusun_cbtok_d6'] = lambda: (as_logit(np.load(pub_file(JS, 'cbtok_d6_oof.npy'))), as_logit(np.load(pub_file(JS, 'cbtok_d6_test.npy'))))
-LOADERS['georgymamarin_pairs'] = lambda: (as_logit(np.load(pub_file(GM, 'oof.npy'))), as_logit(np.load(pub_file(GM, 'test.npy'))))
+LOADERS['georgymamarin_pairs'] = lambda: (as_logit(np.load(pub_file(GM, 'oof.npy', 'georgymamarin'))), as_logit(np.load(pub_file(GM, 'test.npy', 'georgymamarin'))))
 for n in ('lgb', 'tebin', 'linear'):
-    LOADERS[f'asteriospanoras_{n}'] = lambda n=n: (as_logit(np.load(pub_file(AS, f'oof_{n}.npy'))), as_logit(np.load(pub_file(AS, f'test_{n}.npy'))))
+    LOADERS[f'asteriospanoras_{n}'] = lambda n=n: (as_logit(np.load(pub_file(AS, f'oof_{n}.npy', 'asteriospanoras'))), as_logit(np.load(pub_file(AS, f'test_{n}.npy', 'asteriospanoras'))))
+for _o, _n in (('georgymamarin', 'oof.npy'), ('asteriospanoras', 'oof_lgb.npy')):   # where the two renamed kernels mounted
+    try: print(f'{_o}: {pub_file(GM if _o == "georgymamarin" else AS, _n, _o).parent}')
+    except FileNotFoundError: print(f'{_o}: {_n} NOT FOUND; input folders naming it:', sorted({str(p.parent) for p in _files if _o in str(p)})[:10])
 LOADERS['chovyxu_graphsage'] = load_cx
 LOADERS['ours_v3_stack'] = lambda: (as_logit(blend_oof), as_logit(blend_test))
 
