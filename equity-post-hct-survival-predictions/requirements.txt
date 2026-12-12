@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+lifelines
+matplotlib
+seaborn
+scikit-survival
+tqdm
+xgboost
+ydata_profiling
+catboost
