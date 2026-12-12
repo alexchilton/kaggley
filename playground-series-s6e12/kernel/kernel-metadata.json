@@ -1,6 +1,6 @@
 {
-  "id": "alexchilton/s6e12-attrition-public-oof-stack-lb-0-83864",
-  "title": "S6E12 Attrition: Public OOF Stack (LB 0.83864)",
+  "id": "alexchilton/s6e12-attrition-public-oof-stack-lb-0-83877",
+  "title": "S6E12 Attrition: Public OOF Stack (LB 0.83877)",
   "code_file": "s6e12-employee-attrition-eda-gbdt-blend.ipynb",
   "language": "python",
   "kernel_type": "notebook",
@@ -16,13 +16,21 @@
   ],
   "dataset_sources": [
     "najiama/s6e12-oof-and-test-predictions",
-    "jinusun/s6e12-catboost-value-token-oof"
+    "jinusun/s6e12-catboost-value-token-oof",
+    "georgymamarin/s6e12-oof-test-predictions-16-models-one-split",
+    "zhurunda/s6e12-attrition-oof-bank",
+    "noir1112/s6e12-attrition-oof-and-test-prediction-bank",
+    "sirrajnish/s6e12-lightgbm-oof-and-test-predictions",
+    "sanikamal/s6e12-employee-attrition-oof-and-test-logits",
+    "dhananjayk2609/s6e12-attrition-own-members",
+    "jinusun/s6e12-generative-field-token-oof",
+    "lucifer19/golden-signal-s6e12-members"
   ],
   "kernel_sources": [
     "yekenot/ps-s6-e12-realmlp-pytabkit",
     "monya1/s6e12-sparse-staircase-glm-shallow-gpu-stack",
-    "georgymamarin/s6e12-lb-0-83788-3-pairs-per-value-means",
-    "asteriospanoras/s6e12-starter-eda-baselines-oof-bank",
+    "georgymamarin/s6e12-lb-0-83863-16-model-stack-oof-shared",
+    "asteriospanoras/s6e12-eda-oof-bank-best-public-score-explained",
     "chovyxu/two-view-graphsage-for-employee-attrition"
   ],
   "competition_sources": [
