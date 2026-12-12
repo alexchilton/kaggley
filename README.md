@@ -33,7 +33,7 @@ Predicting event-free survival after stem cell transplant with equity constraint
 | [Group by Race](group-with-race/) | Race-stratified analysis and feature engineering |
 
 **Key techniques:** Survival analysis, Kaplan-Meier transformation, custom concordance index, XGBoost  
-**Full project:** [kaggle_survivor_comp](https://github.com/alexchilton/kaggle_survivor_comp)
+**Full project:** [equity-post-hct-survival-predictions/](equity-post-hct-survival-predictions/) (merged from the kaggle_survivor_comp repo, history kept)
 
 ---
 
@@ -95,11 +95,11 @@ Binary survival classification.
 |----------|-------------|-------|
 | [YData Profiling EDA](ydata-profiling-tutorial-quick-efficient-eda/) | Automated exploratory data analysis with YData Profiling | 4 |
 | [PINN Playing Around](pinn-playing-around/) | Physics-Informed Neural Networks — experiments with PDE-constrained learning | — |
-| [GardenWise Fine-Tuning](fine-tuning-ai-gardenwise/) | Kaggle version of TinyLlama LoRA fine-tuning on gardening Q&A | — |
+| [GardenWise Fine-Tuning](fine-tuning-ai-gardenwise/) | TinyLlama LoRA fine-tuning on gardening Q&A: the Kaggle notebook plus the full project (merged from fine_tuning_tiny_llama_with_garden_questions, history kept) | — |
 
 ---
 
 ## Related Projects
 
-- [Kaggle Survival Competition (full repo)](https://github.com/alexchilton/kaggle_survivor_comp) — complete codebase for the HCT survival analysis competition
-- [TinyLlama Fine-Tuning](https://github.com/alexchilton/fine_tuning_tiny_llama_with_garden_questions) — full LoRA fine-tuning project behind the GardenWise notebook
+- [Kaggle Survival Competition (full project)](equity-post-hct-survival-predictions/) — complete codebase for the HCT survival analysis competition
+- [TinyLlama Fine-Tuning](fine-tuning-ai-gardenwise/) — full LoRA fine-tuning project behind the GardenWise notebook
