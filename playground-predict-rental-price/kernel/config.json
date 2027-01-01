@@ -1,0 +1,52 @@
+{
+  "train": "/Users/alexchilton/PycharmProjects/kaggley/playground-predict-rental-price/data/train.csv",
+  "test": "/Users/alexchilton/PycharmProjects/kaggley/playground-predict-rental-price/data/test.csv",
+  "sample": "/Users/alexchilton/PycharmProjects/kaggley/playground-predict-rental-price/data/sample_submission.csv",
+  "id_col": "id",
+  "target": "price",
+  "task": "regression",
+  "sub_format": "value",
+  "topk": null,
+  "class_cols": [],
+  "pos_label": null,
+  "n_classes": 53182,
+  "notes": [],
+  "slug": "playground-predict-rental-price",
+  "metric_source": "evaluation page: \"...Submissions are evaluated on [Root Mean Squared Error (RMSE)](https://en.wikipedia.org/wiki/Root_mean_square_devi...\"",
+  "metric": "rmse",
+  "goal": "To predict rental price.",
+  "data_description": "The dataset for this competition (both train and test) was synthetically generated from a European short-term rental price dataset across 10 cities. Feature distributions are close to, but not exactly the same as, the original data.\n\n## Files\n\n**train.csv**\nThe training set (`192,681` rows), where `price` is the target.\n\n**test.csv**\nThe test set (`82,578` rows); your objective is to predict `price` for each row.\n\n**sample_submission.csv**\nA sample submission file in the correct format.\n\n## Columns\n\n- `id` - unique row identifier\n- `city` - European city where the listing is located (`amsterdam`, `athens`, `barcelona`, `berlin`, `budapest`, `lisbon`, `london`, `paris`, `rome`, or `vienna`)\n- `day_type` - stay period type (`weekdays` or `weekends`)\n- `room_type` - accommodation category (`Entire home/apt`, `Private room`, or `Shared room`)\n- `person_capacity` - maximum guest capacity of the listing (integer, `2` to `6`)\n- `host_is_superhost` - binary indicator (`1` if the host holds superhost status, `0` otherwise)\n- `multi` - binary indicator (`1` if the host manages multiple listings, `0` otherwise)\n- `biz` - binary indicator (`1` if the listing belongs to a commercial/business host portfolio, `0` otherwise)\n- `cleanliness_rating` - guest cleanliness rating score (integer, `2` to `10`)\n- `guest_satisfaction_overall` - overall guest satisfaction rating score (integer, `20` to `100`)\n- `bedrooms` - number of bedrooms in the listing (integer, `0` to `6`)\n- `dist` - distance from the city center in kilometers\n- `metro_dist` - distance from the nearest metro station in kilometers\n- `attr_index_norm` - normalized local attraction density index (up to `100`)\n- `rest_index_norm` - normalized local restaurant density index (up to `100`)\n- `lng` - longitude coordinate of the listing\n- `lat` - latitude coordinate of the listing\n- `price` - target rental listing price (present in `train.csv` only)",
+  "evaluation_text": "Submissions are evaluated on [Root Mean Squared Error (RMSE)](https://en.wikipedia.org/wiki/Root_mean_square_deviation) between the predicted value and the observed target.\n\n\n## Submission File\nFor each id in the test set, you must predict the value for `price`. The file should contain a header and have the following format:\n\n    id,price\n    192681,259.31\n    192682,259.31\n    192683,259.31\n    etc.",
+  "original": {
+    "sentence": "The dataset for this competition (both train and test) was synthetically generated from a European short-term rental price dataset across 10 cities.",
+    "candidates": [
+      {
+        "name": "Saudi Arabia Real Estate (AQAR)",
+        "url": "https://www.kaggle.com/datasets/lama122/saudi-arabia-real-estate-aqar",
+        "source": "kaggle datasets list -s 'predict rental price'"
+      },
+      {
+        "name": "NETFLIX STOCK PRICE HISTORY",
+        "url": "https://www.kaggle.com/datasets/adilshamim8/netflix-stock-price-history",
+        "source": "kaggle datasets list -s 'predict rental price'"
+      },
+      {
+        "name": "Dubai Real Estate Goldmine, UAE Rental Market Data",
+        "url": "https://www.kaggle.com/datasets/azharsaleem/real-estate-goldmine-dubai-uae-rental-market",
+        "source": "kaggle datasets list -s 'predict rental price'"
+      },
+      {
+        "name": "Oyo Rental Price Prediction in China ",
+        "url": "https://www.kaggle.com/datasets/ramjasmaurya/oyo-rental-price-prediction-in-china",
+        "source": "kaggle datasets list -s 'predict rental price'"
+      },
+      {
+        "name": "Airbnb Price Determinants in Europe",
+        "url": "https://www.kaggle.com/datasets/thedevastator/airbnb-price-determinants-in-europe",
+        "source": "kaggle datasets list -s 'predict rental price'"
+      }
+    ]
+  },
+  "local_data": "/Users/alexchilton/PycharmProjects/kaggley/playground-predict-rental-price/data",
+  "n_folds": 5
+}

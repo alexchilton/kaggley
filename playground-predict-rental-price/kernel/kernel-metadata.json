@@ -1,0 +1,23 @@
+{
+  "id": "alexchilton/to-predict-rental-price-eda-gbdt-blend",
+  "title": "To Predict Rental Price: EDA + GBDT Blend",
+  "code_file": "to-predict-rental-price-eda-gbdt-blend.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": false,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "keywords": [
+    "tabular",
+    "regression",
+    "eda",
+    "ensembling"
+  ],
+  "dataset_sources": [],
+  "kernel_sources": [],
+  "competition_sources": [
+    "playground-predict-rental-price"
+  ],
+  "model_sources": []
+}
