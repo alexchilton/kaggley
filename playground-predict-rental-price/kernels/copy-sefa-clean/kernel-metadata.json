@@ -1,0 +1,28 @@
+{
+  "id": "alexchilton/rental-copy-sefa-clean",
+  "title": "rental copy sefa clean",
+  "code_file": "rental-copy-sefa-clean.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_tpu": false,
+  "enable_internet": false,
+  "keywords": [],
+  "dataset_sources": [
+    "thedevastator/airbnb-prices-in-european-cities",
+    "najiama/oof-and-test-predictions-rental-price",
+    "helloromiro/rental-price-oof-distributions",
+    "goodpjw2008/s7e1-power-loss-two-domain-oof",
+    "generaterealdata/s7e1-rental-price-oof-library"
+  ],
+  "kernel_sources": [
+    "helloromiro/s7e1-interactive-oof-blend-lab-10-city-maps"
+  ],
+  "competition_sources": [
+    "playground-predict-rental-price"
+  ],
+  "model_sources": [],
+  "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+  "machine_shape": "None"
+}
