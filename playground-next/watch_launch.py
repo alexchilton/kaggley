@@ -294,8 +294,9 @@ def do_push(ctx, work):
 
 def do_cron(slug, work, deadline):
     meta = kernel_meta(work)
-    ep = re.search(r"s\d+e\d+", slug).group(0)
     end = (deadline or "")[:10] or "2026-12-31"
+    m = re.search(r"s\d+e\d+", slug)   # 2027 slugs (playground-predict-rental-price) carry no sXeY: derive it from the deadline
+    ep = m.group(0) if m else f"s{int(end[:4]) - 2020}e{int(end[5:7])}"
     subs = {"__SLUG__": slug, "__EP__": ep, "__END__": end, "__WORK__": str(work), "__KERNEL_ID__": meta["id"],
             "__KERNEL_SLUG__": meta["id"].split("/", 1)[1], "__CODE_FILE__": meta["code_file"], "__FOLDER__": work.name}
     label = f"com.alexchilton.{ep}-daily"

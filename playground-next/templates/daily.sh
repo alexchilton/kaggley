@@ -30,6 +30,7 @@ if [ -e "$LOCK" ] && kill -0 "$(cat "$LOCK")" 2>/dev/null; then
     exit 0
 fi
 echo $$ > "$LOCK"
+export CLAUDE_CODE_OAUTH_TOKEN="$(cat ~/.config/claude_cron_token)"  # long-lived token for unattended runs
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$HOME/Library/Python/3.12/bin:$PATH"
 echo "[$(date +%T)] start, claude $(claude --version 2>&1 | head -1)" >> "$LOG"
 perl -e 'alarm shift; exec @ARGV' "$MAX_SECONDS" \
